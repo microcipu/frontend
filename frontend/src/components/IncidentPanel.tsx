@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IncidentItem } from '../hooks/useWebSocket';
+import type { IncidentItem } from '../hooks/useWebSocket';
 
 interface IncidentPanelProps {
   incidents: IncidentItem[];

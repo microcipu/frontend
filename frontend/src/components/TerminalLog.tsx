@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { LogItem } from '../hooks/useWebSocket';
+import type { LogItem } from '../hooks/useWebSocket';
 
 interface TerminalLogProps {
   logs: LogItem[];

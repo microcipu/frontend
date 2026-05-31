@@ -18,5 +18,15 @@
         "severity": "critical",
         "created_at": "06:32:24",
         "status": "active"
+    },
+    {
+        "id": "inc_6a1c2b20d7ae56.58930615",
+        "type": "disk_alert",
+        "server": "DB-01",
+        "title": "Disk Space Alert",
+        "description": "Database storage array is rapidly filling up due to binary logs.",
+        "severity": "warning",
+        "created_at": "12:35:44",
+        "status": "active"
     }
 ]

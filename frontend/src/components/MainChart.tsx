@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SystemMetricsData } from '../hooks/useWebSocket';
+import type { SystemMetricsData } from '../hooks/useWebSocket';
 
 interface MainChartProps {
   currentNode: string;

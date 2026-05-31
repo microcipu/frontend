@@ -1,5 +1,5 @@
 import React from 'react';
-import { SystemMetricsData } from '../hooks/useWebSocket';
+import type { SystemMetricsData } from '../hooks/useWebSocket';
 
 interface MetricsGridProps {
   currentNode: string;

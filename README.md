@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# Nexus Observe — Real-Time DevOps Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack, real-time DevOps observability platform built as a bridge project demonstrating advanced frontend engineering, REST APIs, message brokering, and WebSocket streaming.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+┌──────────────────────────────────────────────────────────┐
+│ Symfony 7 (PHP)  ←→  RabbitMQ  ←→  Node.js WS Gateway  │
+│         REST API              AMQP               ws://   │
+└─────────────────────────┬────────────────────────────────┘
+                          │ WebSockets
+                 ┌────────▼────────┐
+                 │  React + TypeScript SPA  │
+                 │  (Vite, Custom SVG Charts, Glassmorphic UI)
+                 └─────────────────┘
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Stack
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Custom SVG charts |
+| Backend API | Symfony 7, PHP 8.2 |
+| Message Broker | RabbitMQ 3 (AMQP) |
+| WebSocket Gateway | Node.js (`ws` + `amqplib`) |
+| Orchestration | Docker Compose |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Quick Start
+
+### Prerequisites
+- Docker Desktop
+
+### Run the full stack
+
+```bash
+# 1. Start the backend services (RabbitMQ, Symfony API, WebSocket Gateway)
+docker compose up -d --build
+
+# 2. Start the metrics simulation daemon
+docker exec -d devops_backend php bin/console app:simulate-metrics
+
+# 3. Start the frontend (in a new terminal)
+cd frontend
+npm install
+npm run dev
+```
+
+Open **http://localhost:5173** to view the dashboard.
+
+| Service | URL |
+|---|---|
+| Dashboard | http://localhost:5173 |
+| Symfony REST API | http://localhost:8000 |
+| WebSocket Gateway | ws://localhost:8080 |
+| RabbitMQ Admin UI | http://localhost:15672 (guest/guest) |
+
+## Features
+
+- **Real-time SVG Charts** — Custom-built line charts with hover tooltips, no chart library dependency
+- **Sparklines** — Per-metric mini graphs in metric cards (CPU, RAM, Network, Disk)
+- **Live Log Terminal** — Filterable monospace console streaming system events
+- **Incident Management** — Active alerts panel with REST-API-backed one-click resolution
+- **Simulation Controls** — Inject DB Outage or Traffic Surge incidents on demand
+- **Auto-reconnect WebSocket** — Exponential backoff reconnection with connection status badge
+- **Glassmorphic Dark UI** — Premium dark theme with backdrop-filter glass panels
+
+## Project Structure
+
+```
+├── backend/              Symfony 7 REST API + metrics simulator
+│   ├── src/
+│   │   ├── Command/SimulateMetricsCommand.php
+│   │   ├── Controller/IncidentController.php
+│   │   └── Service/RabbitMqService.php
+│   └── Dockerfile
+├── websocket-server/     Node.js AMQP → WebSocket bridge
+│   ├── server.js
+│   └── Dockerfile
+├── frontend/             React + TypeScript SPA
+│   └── src/
+│       ├── components/
+│       └── hooks/useWebSocket.ts
+└── docker-compose.yml
 ```

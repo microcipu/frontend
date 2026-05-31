@@ -1,0 +1,22 @@
+[
+    {
+        "id": "inc_6a1bd5abac75d9.87808077",
+        "type": "ram_exhaustion",
+        "server": "Cache-01",
+        "title": "RAM Saturation Warning",
+        "description": "Cache server RAM utilization is at 94% with heavy swap activity.",
+        "severity": "warning",
+        "created_at": "06:31:07",
+        "status": "active"
+    },
+    {
+        "id": "inc_6a1bd5f8f06fa7.34303549",
+        "type": "high_error_rate",
+        "server": "Web-01",
+        "title": "High HTTP 5xx Errors",
+        "description": "Web frontend is experiencing a surge in 502\/504 gateways.",
+        "severity": "critical",
+        "created_at": "06:32:24",
+        "status": "active"
+    }
+]
